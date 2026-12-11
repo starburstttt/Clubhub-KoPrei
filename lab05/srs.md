@@ -1,7 +1,7 @@
 # Software Requirements Specification (ISO/IEC/IEEE 29148)
 
 **Project:** ITC Club Hub
-**Version:** 0.1 (draft)  |  **Date:** 2026-12-08
+**Version:** 0.2 (draft)  |  **Date:** 2026-12-11
 **Authors:** Team KoPrei
 
 ---
@@ -29,7 +29,7 @@ ITC Club Hub is implemented as a C++ core with a command-line interface.
 - Native mobile applications
 
 ### 1.3 Overview
-Section 2 lists the referenced documents. Section 3 gives the functional requirements (3.2) and quality requirements (3.3 to 3.8). Section 4 gives the verification matrix.
+Section 2 lists the referenced documents. Section 3 gives the external interfaces (3.1), the functional requirements (3.2) and the quality requirements (3.3 to 3.8). Section 4 gives the verification matrix. Section 5 contains the appendices.
 
 ### 1.4 Definitions
 | Term | Definition |
@@ -60,6 +60,20 @@ Section 2 lists the referenced documents. Section 3 gives the functional require
 ---
 
 ## 3. Specific Requirements
+
+### 3.1 External Interfaces
+
+#### 3.1.1 User interface
+All users (students, club leaders, organizers and administrators) interact with the system through a text-based command-line interface. Each function in Section 3.2 is invoked by a command, and the system writes its result or an error message (see UR-03) to the console.
+
+#### 3.1.2 Software interfaces
+The system stores accounts, clubs, events, registrations and attendance records in local files so that they persist between runs (see RR-03). Attendance records can be exported as CSV files (see FR-13).
+
+#### 3.1.3 Hardware interfaces
+The system has no direct hardware interfaces. It runs on a standard desktop or laptop computer that can compile and run C++ programs.
+
+#### 3.1.4 Communications interfaces
+None in this version. Network access, web front ends and external services are out of scope (see Section 1.2); future service providers are covered by MO-01.
 
 ### 3.2 Functions
 
@@ -92,7 +106,7 @@ Section 2 lists the referenced documents. Section 3 gives the functional require
 | ID | Requirement | Priority | Source | Verification |
 |---|---|---|---|---|
 | PR-01 | The system shall complete 95% of commands within 2 seconds with 1000 stored events and 10000 stored registrations. | Must | Team decision | Test |
-| PR-02 | The system shall confirm a check-in within 3-4 second for at least 95% of check-ins. | Must | REF-2 QAS-02 | Test |
+| PR-02 | The system shall confirm a check-in within 3 seconds for at least 95% of check-ins. | Must | REF-2 QAS-02 | Test |
 | PR-03 | The system shall process at least 20 check-ins per minute for one organizer. | Must | REF-2 QAS-02 | Test |
 
 ### 3.5 Reliability
@@ -141,11 +155,9 @@ Section 2 lists the referenced documents. Section 3 gives the functional require
 | FR-09 | X | | | |
 | FR-10 | X | | | |
 | FR-11 | X | | | |
-| FR-12 | X | | | |
-| FR-13 | X | | | |
-| FR-14 | | | X | |
-| FR-15 | | X | | |
-| FR-16 | X | | | |
+| FR-12 | | | X | |
+| FR-13 | | X | | |
+| FR-14 | X | | | |
 | UR-01 | | | X | |
 | UR-02 | X | | | |
 | UR-03 | X | | | |
@@ -165,6 +177,6 @@ Section 2 lists the referenced documents. Section 3 gives the functional require
 | SR-06 | X | | | |
 | PV-01 | | X | | |
 | PV-02 | X | | | |
-| PV-03 | X | | | |
-| PV-04 | X | | | |
 | MO-01 | | | | X |
+
+---
