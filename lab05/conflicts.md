@@ -7,7 +7,7 @@
 - Decision: (c) The phone number is optional on registration and mandatory for off-campus trips.
 - Rationale: Everyday events do not need extra personal data, but a trip off campus needs a contact number for safety. Both sides keep their main interest.
 - Requirements created or changed: FR-03 (changed), FR-08 (changed), FR-13 (new), PR-03 (changed)
-- Agreed by: <client>, <date>
+- Agreed by: TS (Teacher Assistant), 13-12-2026
 
 ## C2 · Cancellation: until the event starts or closed 48 hours before
 - Positions: Club leader: "Let students cancel until the event starts; flexibility attracts people." / Organiser: "Close cancellation 48 hours before; we order food and print badges two days ahead."
@@ -16,7 +16,7 @@
 - Decision: (c) Strict 24-hour advance cancellation cutoff.
 - Rationale: It is a middle position. Students keep most of their flexibility, and the organiser gets a final headcount one day ahead.
 - Requirements created or changed: FR-06 (changed), FR-07 (changed)
-- Agreed by: <client>, <date>
+- Agreed by: TS (Teacher Assistant), 13-12-2026
 
 ## C3 · Event approval: review every event or publish the same day
 - Positions: Administrator: "I want to approve every event before it becomes visible." / Club leaders: "We must be able to publish on the same day; approval takes a week."
@@ -25,4 +25,4 @@
 - Decision: (c) Approved clubs post directly; new or flagged clubs need review.
 - Rationale: Trusted clubs can publish the same day, and the administrator still reviews the risky cases.
 - Requirements created or changed: FR-09 (changed), FR-10 (changed), FR-11 (changed), FR-14 (new), FR-15 (new)
-- Agreed by: <client>, <date>
+- Agreed by: TS (Teacher Assistant), 13-12-2026
