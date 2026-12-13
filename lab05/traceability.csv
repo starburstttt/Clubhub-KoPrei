@@ -1,15 +1,35 @@
-req_id,srs_section,priority,story_ids,test_ids,verification_method,srs_version,cr_ref
-FR-01,3.2,Must,US-01,TC-01,Test,v1.1,
-FR-02,3.2,Must,US-06,TC-07,Test,v1.1,
-FR-03,3.2,Must,US-06,TC-07,Test,v1.1,
-FR-04,3.2,Must,US-07,TC-08,Test,v1.1,
-FR-05,3.2,Must,US-02;US-09,TC-02,Test,v1.1,CR-002
-FR-06,3.2,Must,US-02;US-03,TC-03;TC-06,Test,v1.1,CR-001
-FR-07,3.2,Must,US-03;US-05,TC-03;TC-05,Test,v1.1,
-FR-08,3.2,Must,US-03,TC-03,Test,v1.1,
-FR-09,3.2,Should,US-05;US-09,TC-02;TC-05,Test,v1.1,CR-002
-FR-10,3.2,Should,US-04,TC-04;TC-06,Test,v1.1,CR-001
-FR-11,3.2,Must,US-08,TC-09,Test,v1.1,
-FR-12,3.2,Must,US-08,DM-01,Demo,v1.1,
-FR-13,3.2,Could,,IN-01,Inspection,v1.1,
-FR-14,3.2,Should,,TC-10,Test,v1.1,
+req_id,source,story_ids,design_element,test_name,status
+FR-01,REF-1 Students,US-01,TBD (Lab-06),Student_CreateAccountRequiresAllFields,planned
+FR-02,REF-1 Club leaders,US-02,TBD (Lab-06),Club_NewClubStatusIsPending,planned
+FR-03,REF-1 Administrators,US-03,TBD (Lab-06),Club_AdministratorApprovesOrRejects,planned
+FR-04,REF-1 Club leaders,US-04,TBD (Lab-06),Event_RejectsCapacityOutsideOneToHundred,planned
+FR-05,REF-1 Students; REF-4; CR-002,US-05,TBD (Lab-06),Event_ListShowsSeatsLeftAndFull,planned
+FR-06,REF-1 Students; CR-001,US-05 US-06,TBD (Lab-06),RegistrationService_RegistersWhenSeatsLeft,planned
+FR-07,REF-4 capacity rule,US-07,TBD (Lab-06),RegistrationService_RejectsWhenEventFull,planned
+FR-08,REF-4 duplicate rule,US-08,TBD (Lab-06),RegistrationService_RejectsDuplicateRegistration,planned
+FR-09,Team decision; CR-002,US-09,TBD (Lab-06),RegistrationService_WaitlistsWhenEventFull,planned
+FR-10,Team decision; CR-001,US-10 US-11,TBD (Lab-06),RegistrationService_RejectsCancelInside24Hours,planned
+FR-11,REF-1 Organisers,US-12,TBD (Lab-06),RegistrationService_CheckInRecordsTimestamp,planned
+FR-12,REF-1 Club leaders and Organisers,US-13 US-14,TBD (Lab-06),Event_AttendanceListShowsCheckInStatus,planned
+FR-13,Team decision,US-15,TBD (Lab-06),Event_ExportsAttendanceAsCsv,planned
+FR-14,REF-1 Administrators; REF-3 Scenario B,US-16,TBD (Lab-06),Report_CountsEventsAndRegistrationsPerClub,planned
+UR-01,REF-2 QAS-03,US-05 US-06,TBD (Lab-06),RegistrationService_RegisterInFourStepsOrFewer,planned
+UR-02,REF-2 QAS-03,,TBD (Lab-06),,gap
+UR-03,REF-2 QAS-03; CR-001,US-06 US-10 US-11,TBD (Lab-06),RegistrationService_RejectionMessageStatesCause,planned
+UR-04,REF-2 QAS-03,,TBD (Lab-06),,gap
+PR-01,Team decision,US-05,TBD (Lab-06),RegistrationService_CommandsUnderTwoSecondsAtLoad,planned
+PR-02,REF-2 QAS-02,US-12,TBD (Lab-06),RegistrationService_CheckInUnderThreeSeconds,planned
+PR-03,REF-2 QAS-02,US-12,TBD (Lab-06),RegistrationService_TwentyCheckInsPerMinute,planned
+RR-01,REF-2 QAS-01,,TBD (Lab-06),,gap
+RR-02,REF-2 QAS-01,,TBD (Lab-06),,gap
+RR-03,Team decision,US-06 US-12,TBD (Lab-06),Registration_SurvivesRestart,planned
+RR-04,Team decision,US-07 US-08,TBD (Lab-06),RegistrationService_InvalidCommandLeavesDataUnchanged,planned
+SR-01,REF-2 QAS-04,US-01,TBD (Lab-06),Student_PasswordStoredAsSaltedHash,planned
+SR-02,REF-1 Institute IT staff; REF-2 QAS-04,US-03 US-04 US-12 US-16,TBD (Lab-06),Session_CommandRequiresLogin,planned
+SR-03,REF-2 QAS-04,US-06,TBD (Lab-06),RegistrationService_DeniesOtherStudentsRegistrations,planned
+SR-04,REF-1 Club leaders,US-04 US-12 US-13 US-14,TBD (Lab-06),Event_OnlyLeaderOrOrganizerCanManage,planned
+SR-05,REF-2 QAS-04,,TBD (Lab-06),Student_LockedAfterFiveFailedLogins,gap
+SR-06,REF-2 QAS-04,,TBD (Lab-06),AuditLog_RecordsFailedLoginAndDeniedAccess,gap
+PV-01,REF-1 Institute IT staff,US-01,TBD (Lab-06),Student_StoresOnlyNameEmailAndId,planned
+PV-02,REF-3 Scenario A,US-13 US-14,TBD (Lab-06),Event_AttendeeDataOnlyForOwningClub,planned
+MO-01,REF-2 QAS-05,,TBD (Lab-06),,gap
