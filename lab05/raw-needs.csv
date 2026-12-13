@@ -1,0 +1,12 @@
+id,stakeholder,need,source,type_guess,notes
+N-01,Client,"The CLI has some design, if possible",Q1,NF,optional
+N-02,Client,No emailing service is needed,Q2,F,scope exclusion
+N-03,Client,30-50 students can attend an event or join a club,Q3,NF,confirm whether per event or per club
+N-04,Client,Check-in is quick: 2-3 seconds,Q4,NF,
+N-06,Client,Club leader can set how many people can attend,Q5,F,
+N-07,Client,The system can handle 30-50 participants,Q5,NF,overlaps N-03
+N-08,Client,No customer service is needed,Q6,F,scope exclusion
+N-09,Client,Students give their ID to register,Q8,F,personal data; confirm if ID and email are both required
+N-10,Client,Students give their email to register,Q8,F,personal data
+N-11,Client,Phone number is optional when registering,Q8,F,personal data
+N-12,Client,Data files can be stored anywhere,Q9,NF,possible conflict with protecting personal data (N-09 to N-11)
