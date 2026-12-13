@@ -1,6 +1,6 @@
 # ITC Club Hub — User Stories
 
-## US-01 · Create a student account
+### US-01 · Create a student account
 
 **As a** visitor  
 **I want** to create an account using my name, university email, student ID and password  
@@ -28,13 +28,13 @@ Scenario: Account information persists
   Then my account information is still stored
 ```
 
-## US-02 · Register a club
+### US-02 · Register a club
 
 **As a** club leader  
 **I want** to register my club  
 **so that** it can publish events once it is approved.
 
-**Priority:** Must · **Source:** FR-02 · **Size:** TBD
+**Priority:** Must · **Source:** FR-02 · **Size:** 3
 
 ```gherkin
 Scenario: New club is pending
@@ -50,7 +50,7 @@ Scenario: Duplicate club name
   And the system displays "Club name already used"
 ```
 
-## US-03 · Approve or reject a club
+### US-03 · Approve or reject a club
 
 **As an** administrator  
 **I want** to approve or reject submitted clubs  
@@ -79,7 +79,7 @@ Scenario: Unauthorized user attempts approval
   And the club status remains unchanged
 ```
 
-## US-04 · Publish an event
+### US-04 · Publish an event
 
 **As a** club leader  
 **I want** to publish an event for my approved club  
@@ -107,7 +107,7 @@ Scenario: Unapproved club attempts to publish
   Then the system rejects the request
 ```
 
-## US-05 · Browse published events
+### US-05 · Browse published events
 
 **As a** student  
 **I want** to browse published events and see the available seats  
@@ -133,13 +133,13 @@ Scenario: Event list performance
   Then at least 95 percent of commands complete within 2 seconds
 ```
 
-## US-06 · Register for an event
+### US-06 · Register for an event
 
 **As a** student  
 **I want** to register for an event that has available seats  
 **so that** I can reserve a place to attend it.
 
-**Priority:** Must · **Source:** FR-06, UR-01, UR-03, RR-03, CR-001 · **Size:** 3
+**Priority:** Must · **Source:** FR-06, UR-01, UR-03, RR-03, SR-03, CR-001 · **Size:** 3
 
 ```gherkin
 Scenario: Successful event registration
@@ -169,13 +169,13 @@ Scenario: Student attempts to view another student's registration
   And no other student's registration records are exposed
 ```
 
-## US-07 · Reject registration for a full event
+### US-07 · Reject registration for a full event
 
 **As a** student  
 **I want** the system to reject registration when an event has no seats left  
 **so that** the event does not exceed its capacity.
 
-**Priority:** Must · **Source:** FR-07, RR-04 · **Size:** TBD
+**Priority:** Must · **Source:** FR-07, RR-04 · **Size:** 2
 
 ```gherkin
 Scenario: Event has no available seats
@@ -184,15 +184,21 @@ Scenario: Event has no available seats
   Then the registration is rejected
   And the system displays that the event is full
   And the stored registration data remains unchanged
+
+Scenario: Last seat is taken
+  Given an event has exactly 1 seat left
+  When I register for that event
+  Then my registration is saved
+  And the event shows 0 seats left
 ```
 
-## US-08 · Prevent duplicate registration
+### US-08 · Prevent duplicate registration
 
 **As a** student  
 **I want** the system to prevent me from registering for the same event twice  
 **so that** duplicate registrations do not occur.
 
-**Priority:** Must · **Source:** FR-08, RR-04 · **Size:** TBD
+**Priority:** Must · **Source:** FR-08, RR-04 · **Size:** 2
 
 ```gherkin
 Scenario: Duplicate registration
@@ -201,9 +207,14 @@ Scenario: Duplicate registration
   Then the system rejects the registration
   And the system displays "You are already registered"
   And my existing registration remains unchanged
+
+Scenario: Same student registers for a different event
+  Given I am registered for "Robotics Workshop"
+  When I register for "Coding Night"
+  Then my registration for "Coding Night" is saved
 ```
 
-## US-09 · Join a waiting list
+### US-09 · Join a waiting list
 
 **As a** student  
 **I want** to join the waiting list for a full event  
@@ -225,7 +236,7 @@ Scenario: Event is not full
   Then the system directs me to normal event registration
 ```
 
-## US-10 · Cancel a registration before the cutoff
+### US-10 · Cancel a registration before the cutoff
 
 **As a** student  
 **I want** to cancel my event registration at least 24 hours before the event starts  
@@ -249,13 +260,13 @@ Scenario: Promote the first waiting-list student
   And the waiting-list order is maintained
 ```
 
-## US-11 · Reject cancellation inside the 24-hour cutoff
+### US-11 · Reject cancellation inside the 24-hour cutoff
 
 **As a** student  
 **I want** the system to reject cancellation attempts inside the 24-hour cutoff  
 **so that** event attendance arrangements remain predictable.
 
-**Priority:** Should · **Source:** FR-10, UR-03, CR-001 · **Size:** TBD
+**Priority:** Should · **Source:** FR-10, UR-03, CR-001 · **Size:** 2
 
 ```gherkin
 Scenario: Cancellation inside 24 hours
@@ -273,7 +284,7 @@ Scenario: Cancellation exactly 24 hours before the event
   Then the cancellation is accepted
 ```
 
-## US-12 · Check in a registered student
+### US-12 · Check in a registered student
 
 **As an** organizer  
 **I want** to check in a registered student using their student ID  
@@ -308,13 +319,13 @@ Scenario: Unauthorized check-in
   Then the system denies the action
 ```
 
-## US-13 · View attendance as a club leader
+### US-13 · View attendance as a club leader
 
 **As a** club leader  
 **I want** to view the registered students and their check-in status for my club's events  
 **so that** I can monitor event attendance.
 
-**Priority:** Must · **Source:** FR-12, SR-04, PV-02 · **Size:** TBD
+**Priority:** Should · **Source:** FR-12, SR-04, PV-02 · **Size:** 3
 
 ```gherkin
 Scenario: View club event attendance
@@ -330,13 +341,13 @@ Scenario: Unauthorized attendance access
   And student information is not displayed
 ```
 
-## US-14 · View attendance as an organizer
+### US-14 · View attendance as an organizer
 
 **As an** organizer  
 **I want** to view the registered students and their check-in status for events I organize  
 **so that** I can manage event attendance.
 
-**Priority:** Must · **Source:** FR-12, SR-04, PV-02 · **Size:** TBD
+**Priority:** Must · **Source:** FR-12, SR-04, PV-02 · **Size:** 2
 
 ```gherkin
 Scenario: View authorized event attendance
@@ -352,13 +363,13 @@ Scenario: Unauthorized organizer access
   And student information is not displayed
 ```
 
-## US-15 · Export event attendance as CSV
+### US-15 · Export event attendance as CSV
 
 **As an** authorized club leader or organizer  
 **I want** to export an event's attendance records as a CSV file  
 **so that** I can review attendance information outside the system.
 
-**Priority:** Could · **Source:** FR-13 · **Size:** TBD
+**Priority:** Could · **Source:** FR-13 · **Size:** 2
 
 ```gherkin
 Scenario: Export attendance records
@@ -373,13 +384,13 @@ Scenario: Unauthorized export
   Then the system denies the request
 ```
 
-## US-16 · Generate a monthly administrator report
+### US-16 · Generate a monthly administrator report
 
 **As an** administrator  
 **I want** to generate a monthly report showing the number of events and registrations per club  
 **so that** I can monitor club activity.
 
-**Priority:** Should · **Source:** FR-14, SR-02 · **Size:** TBD
+**Priority:** Should · **Source:** FR-14, SR-02 · **Size:** 5
 
 ```gherkin
 Scenario: Generate monthly report

@@ -1,15 +1,15 @@
 
 id,title,role,moscow,points,value,sprint,fr_ids,issue
-US-04,Publish an event,Club leader,Must,3,5,1,FR-04 SR-02 SR-04,TBD
-US-05,Browse published events,Student,Must,2,5,1,FR-05 FR-06 UR-01 PR-01,TBD
-US-06,Register for an event,Student,Must,3,5,1,FR-06 UR-01 UR-03 RR-03 SR-03,TBD
-US-12,Check in a registered student,Organizer,Must,5,5,2,FR-11 SR-02 SR-04 PR-02 PR-03 RR-03,TBD
-US-01,Create a student account,Visitor,Must,3,4,1,FR-01 SR-01 PV-01,TBD
-US-02,Register a club,Club leader,Must,3,4,2,FR-02,TBD
-US-03,Approve or reject a club,Administrator,Must,3,4,2,FR-03 SR-02,TBD
-US-07,Reject registration for a full event,Student,Must,2,4,1,FR-07 RR-04,TBD
-US-08,Prevent duplicate registration,Student,Must,2,3,1,FR-08 RR-04,TBD
-US-14,View attendance as an organizer,Organizer,Must,2,3,2,FR-12 SR-04 PV-02,TBD
+US-04,Publish an event,Club leader,Must,3,5,1,FR-04 SR-02 SR-04,#16
+US-05,Browse published events,Student,Must,2,5,1,FR-05 FR-06 UR-01 PR-01,#17
+US-06,Register for an event,Student,Must,3,5,1,FR-06 UR-01 UR-03 RR-03 SR-03,#18
+US-12,Check in a registered student,Organizer,Must,5,5,2,FR-11 SR-02 SR-04 PR-02 PR-03 RR-03,#21
+US-01,Create a student account,Visitor,Must,3,4,1,FR-01 SR-01 PV-01,#13
+US-02,Register a club,Club leader,Must,3,4,2,FR-02,#14
+US-03,Approve or reject a club,Administrator,Must,3,4,2,FR-03 SR-02,#15
+US-07,Reject registration for a full event,Student,Must,2,4,1,FR-07 RR-04,#19
+US-08,Prevent duplicate registration,Student,Must,2,3,1,FR-08 RR-04,#20
+US-14,View attendance as an organizer,Organizer,Must,2,3,2,FR-12 SR-04 PV-02,#22
 US-09,Join a waiting list,Student,Should,3,3,,FR-09,
 US-10,Cancel a registration before the cutoff,Student,Should,5,3,,FR-10 UR-03,
 US-13,View attendance as a club leader,Club leader,Should,3,3,,FR-12 SR-04 PV-02,
