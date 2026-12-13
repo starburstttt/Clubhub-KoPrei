@@ -1,10 +1,18 @@
+
 story_id,title,role,moscow,story_points,req_ids,cr_ref
-US-01,Create a student account with university email and student ID,Student,Must,3,FR-01;SR-01;PV-01,
-US-02,Browse published events with seats left and cancellation cutoff info,Student,Must,2,FR-05;FR-06;UR-01,CR-001;CR-002
-US-03,Register for an open event and see seats left update,Student,Must,3,FR-06;FR-07;FR-08;UR-01,
-US-04,Cancel a registration before the 24h cutoff and promote waitlist,Student,Should,5,FR-10;UR-03,CR-001
-US-05,Join a waiting list when a full event has no seats left,Student,Should,3,FR-07;FR-09,
-US-06,Approve or reject a submitted club,Administrator,Must,3,FR-02;FR-03;SR-04,
-US-07,Publish an event with capacity between 1 and 100,Club Leader,Must,3,FR-04;SR-04,
-US-08,Check in a registered student and view attendance list,Organizer,Must,5,FR-11;FR-12;PR-02;PR-03;PV-02,
-US-09,See "FULL · join waiting list" on full events and join waitlist,Student,Should,3,FR-05;FR-09,CR-002
+US-01,Create a student account,Visitor,Must,3,FR-01;SR-01;PV-01,
+US-02,Register a club,Club Leader,Must,TBD,FR-02,
+US-03,Approve or reject a club,Administrator,Must,3,FR-03;SR-02,
+US-04,Publish an event,Club Leader,Must,3,FR-04;SR-04,
+US-05,Browse published events,Student,Must,2,FR-05;FR-06;UR-01;PR-01,CR-002
+US-06,Register for an event,Student,Must,3,FR-06;UR-01;UR-03;RR-03;SR-03,CR-001
+US-07,Reject registration for a full event,Student,Must,TBD,FR-07;RR-04,
+US-08,Prevent duplicate registration,Student,Must,TBD,FR-08;RR-04,
+US-09,Join a waiting list,Student,Should,3,FR-09,CR-002
+US-10,Cancel a registration before the cutoff,Student,Should,5,FR-10;UR-03,CR-001
+US-11,Reject cancellation inside the 24-hour cutoff,Student,Should,TBD,FR-10;UR-03,CR-001
+US-12,Check in a registered student,Organizer,Must,5,FR-11;SR-02;SR-04;PR-02;PR-03;RR-03,
+US-13,View attendance as a club leader,Club Leader,Must,TBD,FR-12;SR-04;PV-02,
+US-14,View attendance as an organizer,Organizer,Must,TBD,FR-12;SR-04;PV-02,
+US-15,Export event attendance as CSV,Club Leader/Organizer,Could,TBD,FR-13,
+US-16,Generate a monthly administrator report,Administrator,Should,TBD,FR-14;SR-02,
