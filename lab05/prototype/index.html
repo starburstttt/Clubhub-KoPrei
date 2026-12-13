@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITC ClubHub · Student Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #e0e7ff 0%, #f4f4f5 55%);
+      color: #09090b;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+    .wrap { width: 100%; max-width: 390px; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      padding: 0 0.25rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .crest {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #1e3a8a;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.02em;
+    }
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #1e3a8a;
+      background: #dbeafe;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e4e4e7;
+      border-top: 3px solid #1e3a8a;
+      border-radius: 14px;
+      padding: 1.6rem;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.08);
+    }
+    .uni {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #1e3a8a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+    h1 { font-size: 1.3rem; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+    .sub { font-size: 0.875rem; color: #71717a; margin-bottom: 1.25rem; }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #3f3f46;
+      margin-bottom: 0.35rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #d4d4d8;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      background: #fafafa;
+      margin-bottom: 0.95rem;
+    }
+    input:focus {
+      outline: none;
+      border-color: #1e3a8a;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 0.72rem;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .btn-primary { background: #1e3a8a; color: #fff; }
+    .btn-primary:hover { background: #172554; }
+    .btn-ghost {
+      margin-top: 0.55rem;
+      color: #3f3f46;
+      border: 1px solid #e4e4e7;
+      background: #fff;
+    }
+    .btn-ghost:hover { background: #f4f4f5; }
+    .foot {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #71717a;
+      margin-top: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <span class="crest">ITC</span>
+        <span>ClubHub</span>
+      </div>
+      <span class="pill">Student Portal</span>
+    </div>
+
+    <div class="card">
+      <div class="uni">Institute of Technology of Cambodia</div>
+      <h1>Sign in</h1>
+      <p class="sub">Use your ITC student email to browse and book club events.</p>
+
+      <label for="email">ITC Student Email</label>
+      <input id="email" type="email" value="nak.cheng@itc.edu.kh">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" value="••••••••">
+
+      <a class="btn btn-primary" href="./pages/dashboard.html#events">Sign in with ITC Account</a>
+      <a class="btn btn-ghost" href="./pages/dashboard.html#events">Continue as Guest</a>
+    </div>
+
+    <p class="foot">ITC ClubHub · Lab-05 Interactive Prototype</p>
+  </div>
+</body>
+</html>
