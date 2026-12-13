@@ -1,7 +1,7 @@
 # Software Requirements Specification (ISO/IEC/IEEE 29148)
 
 **Project:** ITC Club Hub
-**Version:** 0.2 (draft)  |  **Date:** 2026-12-11
+**Version:** 1.1  |  **Date:** 2026-12-13
 **Authors:** Team KoPrei
 
 ---
@@ -56,6 +56,8 @@ Section 2 lists the referenced documents. Section 3 gives the external interface
 | REF-2 | lab02/quality-scenarios.md (QAS-01 to QAS-06) |
 | REF-3 | lab03/ethics-cases.md (Scenario A, Scenario B) |
 | REF-4 | lab04/fundamental-activities.md |
+| REF-5 | lab05/prototype-validation.md (F1, F2, F3) |
+| REF-6 | lab05/change-requests/CR-001.md; lab05/change-requests/CR-002.md |
 
 ---
 
@@ -83,12 +85,12 @@ None in this version. Network access, web front ends and external services are o
 | FR-02 | The system shall allow a club leader to submit a club for registration with a name and a description. | Must | REF-1 Club leaders | Test |
 | FR-03 | The system shall allow an administrator to approve or reject a submitted club. | Must | REF-1 Administrators | Test |
 | FR-04 | The system shall allow a club leader of an approved club to publish an event with a title, a start time, a location and a capacity of 1 to 100. | Must | REF-1 Club leaders | Test |
-| FR-05 | The system shall list all published events to a student, showing the seats left of each event. | Must | REF-1 Students; REF-4 (US-21 seats left) | Test |
-| FR-06 | The system shall allow a student to register for an event that has seats left. | Must | REF-1 Students | Test |
+| FR-05 | The system shall list all published events to a student, showing the seats left of each event and indicating "FULL · join waiting list" when seats left equal 0 and waiting list is available. | Must | REF-1 Students; REF-4 (US-21 seats left); REF-6 (CR-002) | Test |
+| FR-06 | The system shall allow a student to register for an event that has seats left and display the cancellation cutoff deadline (at least 24 hours before event start) prior to registration. | Must | REF-1 Students; REF-6 (CR-001) | Test |
 | FR-07 | The system shall reject a registration when the seats left of the event equal 0. | Must | REF-4 Specification (capacity rule) | Test |
 | FR-08 | The system shall reject a registration when the student is already registered for the same event. | Must | REF-4 Specification (duplicate rule) | Test |
-| FR-09 | The system shall add a student to the waiting list when the student requests a place at a full event. | Should | Team decision | Test |
-| FR-10 | The system shall promote the first student on the waiting list to registered when a registration is cancelled. | Should | Team decision | Test |
+| FR-09 | The system shall add a student to the waiting list when the student requests a place at a full event. | Should | Team decision; REF-6 (CR-002) | Test |
+| FR-10 | The system shall allow a student to cancel a registration at least 24 hours before the event start time and promote the first student on the waiting list to registered when a registration is cancelled; cancellations inside 24 hours of event start shall be rejected. | Should | Team decision; REF-6 (CR-001) | Test |
 | FR-11 | The system shall record a check-in with a timestamp when an organizer enters the student ID of a registered student. | Must | REF-1 Organisers | Test |
 | FR-12 | The system shall display to the club leader and organizers of an event the list of registered students and their check-in status. | Must | REF-1 Club leaders, Organisers | Demo |
 | FR-13 | The system shall export the attendance records of an event as a CSV file. | Could | Team decision | Inspection |
@@ -99,7 +101,7 @@ None in this version. Network access, web front ends and external services are o
 |---|---|---|---|---|
 | UR-01 | The system shall allow a first-time student to go from the event list to a registration confirmation in 4 steps or fewer. | Should | REF-2 QAS-03 | Demo |
 | UR-02 | In a usability test with at least 10 first-time students, at least 90% shall complete a registration without help, in 60 seconds or less on average. | Should | REF-2 QAS-03 | Test |
-| UR-03 | The system shall display for each rejected input a message stating the cause and the corrective action, and shall keep the data already entered. | Should | REF-2 QAS-03 | Test |
+| UR-03 | The system shall display for each rejected input or action (including late cancellation attempts inside the 24-hour cutoff) a message stating the cause and the corrective action, and shall keep the data already entered. | Should | REF-2 QAS-03; REF-6 (CR-001) | Test |
 | UR-04 | In the usability test of UR-02, the average satisfaction score shall be at least 4 out of 5, or the SUS score at least 70. | Could | REF-2 QAS-03 | Test |
 
 ### 3.4 Performance
