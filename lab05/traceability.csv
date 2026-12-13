@@ -1,0 +1,15 @@
+req_id,srs_section,priority,story_ids,test_ids,verification_method,srs_version,cr_ref
+FR-01,3.2,Must,US-01,TC-01,Test,v1.1,
+FR-02,3.2,Must,US-06,TC-07,Test,v1.1,
+FR-03,3.2,Must,US-06,TC-07,Test,v1.1,
+FR-04,3.2,Must,US-07,TC-08,Test,v1.1,
+FR-05,3.2,Must,US-02;US-09,TC-02,Test,v1.1,CR-002
+FR-06,3.2,Must,US-02;US-03,TC-03;TC-06,Test,v1.1,CR-001
+FR-07,3.2,Must,US-03;US-05,TC-03;TC-05,Test,v1.1,
+FR-08,3.2,Must,US-03,TC-03,Test,v1.1,
+FR-09,3.2,Should,US-05;US-09,TC-02;TC-05,Test,v1.1,CR-002
+FR-10,3.2,Should,US-04,TC-04;TC-06,Test,v1.1,CR-001
+FR-11,3.2,Must,US-08,TC-09,Test,v1.1,
+FR-12,3.2,Must,US-08,DM-01,Demo,v1.1,
+FR-13,3.2,Could,,IN-01,Inspection,v1.1,
+FR-14,3.2,Should,,TC-10,Test,v1.1,

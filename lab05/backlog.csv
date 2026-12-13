@@ -1,0 +1,10 @@
+story_id,title,role,moscow,story_points,req_ids,cr_ref
+US-01,Create a student account with university email and student ID,Student,Must,3,FR-01;SR-01;PV-01,
+US-02,Browse published events with seats left and cancellation cutoff info,Student,Must,2,FR-05;FR-06;UR-01,CR-001;CR-002
+US-03,Register for an open event and see seats left update,Student,Must,3,FR-06;FR-07;FR-08;UR-01,
+US-04,Cancel a registration before the 24h cutoff and promote waitlist,Student,Should,5,FR-10;UR-03,CR-001
+US-05,Join a waiting list when a full event has no seats left,Student,Should,3,FR-07;FR-09,
+US-06,Approve or reject a submitted club,Administrator,Must,3,FR-02;FR-03;SR-04,
+US-07,Publish an event with capacity between 1 and 100,Club Leader,Must,3,FR-04;SR-04,
+US-08,Check in a registered student and view attendance list,Organizer,Must,5,FR-11;FR-12;PR-02;PR-03;PV-02,
+US-09,See "FULL · join waiting list" on full events and join waitlist,Student,Should,3,FR-05;FR-09,CR-002
