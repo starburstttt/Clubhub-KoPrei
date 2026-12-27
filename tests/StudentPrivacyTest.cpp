@@ -2,7 +2,7 @@
 // Copyright (c) 2026 KoPrei, ITC Club Hub contributors
 
 // tests/StudentPrivacyTest.cpp
-#include "clubhub/Student.h"
+#include "clubhub/student.hpp"
 
 #include <gtest/gtest.h>
 
