@@ -16,7 +16,7 @@ Diagram: "Club Hub use cases" on gicitc.com, version Lab-06 v1.0.
 |---|---|---|
 | Create account | Student | US-01 |
 | Browse events | Student | US-05 |
-| Register for event | Student, Email Service | US-06, US-07, US-08 |
+| Register for event | Student | US-06, US-07, US-08 |
 | Join waiting list | Student (through Register for event) | US-09 |
 | Cancel registration | Student | US-10, US-11 |
 | Identify student | (included) | US-06, US-12 |
@@ -27,6 +27,7 @@ Diagram: "Club Hub use cases" on gicitc.com, version Lab-06 v1.0.
 | Publish event | Club Leader | US-04 |
 | Approve club | Administrator | US-03 |
 | Generate monthly report | Administrator | US-16 |
+| Send reminder | Email Service | none yet (see Choices) |
 
 All ten Must stories are covered: US-01 to US-08, US-12 and US-14.
 
@@ -34,6 +35,6 @@ All ten Must stories are covered: US-01 to US-08, US-12 and US-14.
 - "Visitor" (US-01) is merged into Student: a visitor is a student who has
   no account yet.
 - "Approve club" also covers rejecting a club (US-03).
-- Email Service is a secondary actor: it sends the registration confirmation
-  (US-06, and the Lab-02 context diagram). Reminders are left out because the
-  SRS puts them out of scope.
+- "Send reminder" has no Lab-05 story yet. It comes from the Lab-01
+  stakeholder needs and the Lab-03 consent flow. The SRS puts reminders out
+  of scope for this version, so it shows a later goal, not Sprint work.
