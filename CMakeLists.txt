@@ -10,6 +10,8 @@ set(CMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE PRE_TEST)
 add_library(clubhub_core
     src/event.cpp
     src/event_csv.cpp
+    src/club.cpp
+    src/registration.cpp
     src/ConsoleOutput.cpp)
 target_include_directories(clubhub_core PUBLIC include)
 target_compile_definitions(clubhub_core

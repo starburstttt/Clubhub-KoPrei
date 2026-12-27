@@ -2,17 +2,11 @@
 // Copyright (c) 2026 KoPrei, ITC Club Hub contributors
 #pragma once
 
-#include <stdexcept>
 #include <string>
 #include "clubhub/event_repository.hpp"
 #include "clubhub/registration_repository.hpp"
 
 namespace clubhub {
-
-class RegistrationError : public std::runtime_error {
-public:
-    using std::runtime_error::runtime_error;
-};
 
 class RegistrationService {
 public:
