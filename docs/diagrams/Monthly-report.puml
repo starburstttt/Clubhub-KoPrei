@@ -1,0 +1,21 @@
+@startuml
+title Monthly report
+actor Administrator as A
+participant CLI
+participant ReportService as RS
+participant EventRepository as ER
+participant RegistrationRepository as RR
+A -> CLI : report 2026-10
+CLI -> RS : monthlyReport(month)
+RS -> ER : findByMonth(month)
+ER --> RS : events of the month
+loop for each event
+  RS -> RR : findByEvent(eventId)
+  RR --> RS : registrations of the event
+end
+RS --> CLI : MonthlyReport
+opt no events this month
+  CLI ->> A : "No events this month"
+end
+CLI --> A : one line per approved club
+@enduml

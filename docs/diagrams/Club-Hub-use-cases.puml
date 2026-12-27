@@ -1,0 +1,43 @@
+@startuml
+title Club Hub use cases
+left to right direction
+actor Student
+actor Organiser
+actor "Club Leader" as Leader
+actor Administrator as Admin
+actor "Email Service" as Mail
+
+rectangle "ITC Club Hub" {
+  usecase "Create account" as UC1
+  usecase "Browse events" as UC2
+  usecase "Register for event" as UC3
+  usecase "Join waiting list" as UC4
+  usecase "Cancel registration" as UC5
+  usecase "Identify student" as UC6
+  usecase "Check in student" as UC7
+  usecase "View attendance" as UC8
+  usecase "Export attendance" as UC9
+  usecase "Register club" as UC10
+  usecase "Publish event" as UC11
+  usecase "Approve club" as UC12
+  usecase "Generate monthly report" as UC13
+  usecase "Send reminder" as UC14
+}
+
+Student -- UC1
+Student -- UC2
+Student -- UC3
+Student -- UC5
+Organiser -- UC7
+Organiser -- UC8
+Organiser -- UC9
+Leader -- UC8
+Leader -- UC9
+Leader -- UC10
+Leader -- UC11
+Admin -- UC12
+Admin -- UC13
+UC14 -- Mail
+UC3 ..> UC6 : <<include>>
+UC4 ..> UC3 : <<extend>>
+@enduml

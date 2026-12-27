@@ -1,0 +1,54 @@
+@startuml
+title Club Hub domain classes
+class Club {
+  - id: string
+  - name: string
+  - description: string
+  - status: ClubStatus
+  + approve(): void
+  + publish(e: Event): void
+}
+class Event {
+  - id: string
+  - title: string
+  - start: TimePoint
+  - location: string
+  - capacity: int
+  - description: string
+  + isInPast(now: sys_seconds): bool
+}
+class Student {
+  - id: string
+  - name: string
+  - email: string
+  - phone: string [0..1]
+  - remindByEmail: bool
+  + giveSmsConsent(phone: string): void
+  + withdrawSmsConsent(): void
+  + setEmailReminders(on: bool): void
+  + redacted(): string
+}
+class Registration {
+  - id: string
+  - status: RegistrationStatus
+  - registeredAt: sys_seconds
+  + cancel(now: sys_seconds, eventStart: sys_seconds): void
+  + checkIn(): void
+}
+enum ClubStatus {
+  Pending
+  Approved
+  Rejected
+}
+enum RegistrationStatus {
+  Registered
+  Cancelled
+  CheckedIn
+  Waitlisted
+}
+Club "1" *-- "0..*" Event : publishes
+Event "1" -- "0..*" Registration : has
+Student "1" -- "0..*" Registration : makes
+Club ..> ClubStatus
+Registration ..> RegistrationStatus
+@enduml

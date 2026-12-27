@@ -1,0 +1,28 @@
+@startuml
+title Check-in at the door
+|Student|
+start
+:Show student ID at the door;
+|Organiser|
+:Type student ID in the CLI;
+|Club Hub|
+:Look up registration;
+|Organiser|
+if (Registered for this event?) then ([yes])
+  if (Already checked in?) then ([yes])
+    :Tell student they are already checked in;
+  else ([no])
+    |Club Hub|
+    fork
+      :Mark registration CheckedIn;
+    fork again
+      :Update attendance count;
+    end fork
+    :Show check-in confirmation;
+  endif
+else ([no])
+  |Organiser|
+  :Send student to the club desk;
+endif
+stop
+@enduml
