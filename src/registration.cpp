@@ -3,7 +3,7 @@
 #include "clubhub/registration.hpp"
 
 #include <utility>
-
+#include "clubhub/registration_rules.hpp"
 #include "clubhub/CancellationPolicy.hpp"
 #include "clubhub/registration_service.hpp"
 
@@ -22,18 +22,19 @@ void Registration::cancel(std::chrono::sys_seconds now,
     if (!canCancel(now, eventStart)) {
         throw RegistrationError("Cancellation closes 24 hours before the start");
     }
-    if (status_ != RegistrationStatus::Registered &&
-        status_ != RegistrationStatus::Waitlisted) {
+    try {
+        status_ = next(status_, Trigger::Cancel);
+    } catch (const IllegalTransition&) {
         throw RegistrationError("This registration cannot be cancelled");
     }
-    status_ = RegistrationStatus::Cancelled;
 }
 
 void Registration::checkIn() {
-    if (status_ != RegistrationStatus::Registered) {
+    try {
+        status_ = next(status_, Trigger::CheckIn);
+    } catch (const IllegalTransition&) {
         throw RegistrationError("Only a registered student can check in");
     }
-    status_ = RegistrationStatus::CheckedIn;
 }
 
 } // namespace clubhub

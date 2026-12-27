@@ -12,6 +12,7 @@ add_library(clubhub_core
     src/event_csv.cpp
     src/club.cpp
     src/registration.cpp
+    src/registration_rules.cpp
     src/ConsoleOutput.cpp)
 target_include_directories(clubhub_core PUBLIC include)
 target_compile_definitions(clubhub_core
@@ -70,3 +71,8 @@ gtest_discover_tests(csv_smoke_test
 add_executable(cancellation_rule_test tests/cancellation_rule_test.cpp)
 target_link_libraries(cancellation_rule_test PRIVATE clubhub_core GTest::gtest_main)
 gtest_discover_tests(cancellation_rule_test)
+
+# Lab 6: registration state machine
+add_executable(registration_rules_test tests/registration_rules_test.cpp)
+target_link_libraries(registration_rules_test PRIVATE clubhub_core GTest::gtest_main)
+gtest_discover_tests(registration_rules_test)
